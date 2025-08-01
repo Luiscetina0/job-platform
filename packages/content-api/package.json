@@ -1,0 +1,55 @@
+{
+  "name": "@job-platform/content-api",
+      "author": "Job Platform Team",
+  "version": "1.0.0",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "cross-env NODE_OPTIONS=--no-deprecation next build",
+    "dev": "cross-env NODE_OPTIONS=--no-deprecation next dev",
+    "devsafe": "rm -rf .next && cross-env NODE_OPTIONS=--no-deprecation next dev",
+    "generate:importmap": "cross-env NODE_OPTIONS=--no-deprecation payload generate:importmap",
+    "generate:types": "cross-env NODE_OPTIONS=--no-deprecation payload generate:types",
+    "lint": "cross-env NODE_OPTIONS=--no-deprecation next lint",
+    "payload": "cross-env NODE_OPTIONS=--no-deprecation payload",
+    "start": "cross-env NODE_OPTIONS=--no-deprecation next start",
+    "seed": "cross-env NODE_OPTIONS=--no-deprecation tsx src/seed/index.ts seed",
+    "seed:clear": "cross-env NODE_OPTIONS=--no-deprecation tsx src/seed/index.ts clear",
+    "seed:import": "cross-env NODE_OPTIONS=--no-deprecation tsx src/seed/index.ts import",
+    "seed:reset": "cross-env NODE_OPTIONS=--no-deprecation tsx src/seed/index.ts reset"
+  },
+  "dependencies": {
+    "@payloadcms/db-postgres": "^3.48.0",
+    "@payloadcms/next": "3.48.0",
+    "@payloadcms/payload-cloud": "3.48.0",
+    "@payloadcms/richtext-lexical": "3.48.0",
+    "@supabase/supabase-js": "2.50.0",
+    "axios": "^1.10.0",
+    "cross-env": "^7.0.3",
+    "graphql": "^16.8.1",
+    "next": "15.2.3",
+    "payload": "3.48.0",
+    "react": "19.0.0",
+    "react-dom": "19.0.0",
+    "sharp": "0.32.6"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3.2.0",
+    "@faker-js/faker": "^9.9.0",
+    "@types/axios": "^0.14.4",
+    "@types/node": "^22.5.4",
+    "@types/react": "19.0.12",
+    "@types/react-dom": "19.0.4",
+    "dotenv": "^17.1.0",
+    "eslint": "^9.16.0",
+    "eslint-config-next": "15.2.3",
+    "prettier": "^3.4.2",
+    "tsx": "^4.20.3",
+    "typescript": "5.7.3"
+  },
+  "engines": {
+    "node": "^18.20.2 || >=20.9.0",
+    "pnpm": ">=9"
+  },
+  "packageManager": "pnpm@10.7.1+sha512.2d92c86b7928dc8284f53494fb4201f983da65f0fb4f0d40baafa5cf628fa31dae3e5968f12466f17df7e97310e30f343a648baea1b9b350685dafafffdf5808"
+}

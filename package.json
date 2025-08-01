@@ -1,0 +1,31 @@
+{
+  "name": "job-platform-monorepo",
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "content-api:start": "(cd packages/content-api && docker-compose up --build -d)",
+    "content-api:stop": "(cd packages/content-api && docker-compose down)",
+    "content-api:restart": "(cd packages/content-api && docker-compose down && docker-compose up --build -d)",
+    "web:dev": "NEXT_PUBLIC_AUTH_STRATEGY=CUSTOM NEXT_PUBLIC_BACKEND_URL=http://localhost:3000 pnpm --filter @job-platform/web dev",
+    "web:build": "pnpm --filter @job-platform/web build",
+    "web:lint": "pnpm --filter @job-platform/web lint",
+    "web:test": "pnpm --filter @job-platform/web test",
+    "payload:dev": "pnpm --filter @job-platform/content-api dev",
+    "webapp:dev": "pnpm --filter @job-platform/webapp dev",
+    "webapp-demo:dev": "pnpm --filter @job-platform/webapp-demo dev"  
+  },
+  "devDependencies": {
+    "lerna": "^7.0.0"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "sharp"
+    ]
+  },
+  "dependencies": {
+    "axios": "^1.10.0",
+    "swr": "^2.3.4"
+  }
+}
